@@ -2166,3 +2166,20 @@ main:has(.globe-3d-bg) .hero-atmosphere { opacity: .55; }
 @media(max-width: 850px) { .gallery-heading { display: block; } .gallery-heading > p { margin-top: 1.5rem; max-width: 32rem; } .gallery-showcase { grid-template-columns: 1fr 1.15fr; min-height: auto; } .gallery-story { padding: 2rem; } .gallery-story h3 { font-size: 2.3rem; } .gallery-feature > img { height: 30rem; } .gallery-stage { padding: 1.25rem; } .gallery-edition { font-size: .55rem; letter-spacing: .08em; } }
 @media(max-width: 600px) { .gallery-heading { margin-bottom: 2rem; } .gallery-showcase { display: flex; flex-direction: column-reverse; border-radius: 1rem; } .gallery-stage { padding: 1rem 1.25rem; gap: .8rem; } .gallery-feature > img { height: min(110vw, 30rem); } .gallery-stage-note { display: none; } .gallery-story { padding: 1.5rem; } .gallery-story-body { padding-block: 1.5rem; } .gallery-story h3 { max-width: none; font-size: 2rem; } .gallery-folio { margin-bottom: 1rem; } .gallery-folio span:first-child { font-size: 2rem; } .gallery-player { margin-top: 1.5rem; } .gallery-story-body > p:last-child { margin-top: .75rem; } .gallery-thumbnail { flex-basis: 4.5rem; } .gallery-thumbnail-image { height: 5.5rem; } }
 @media(prefers-reduced-motion: reduce) { .gallery-thumbnail, .gallery-thumbnail-image { transition: none; } .gallery-thumbnail:hover, .gallery-thumbnail.is-selected { transform: none; } }
+
+/* ===== Correctif menu (22/11/2026) =====
+   Les liens du menu ne s'affichaient qu'a partir de 1280px de large.
+   Beaucoup de portables (1366x768 avec zoom Windows 125%) font ~1090px,
+   donc le menu etait cache. On l'affiche des 1024px, en version compacte. */
+.site-header nav[class~="xl:flex"] a { white-space: nowrap; }
+
+@media (min-width: 1024px) and (max-width: 1439.98px) {
+  .site-header nav[class~="xl:flex"] { display: flex; gap: 1.1rem; }
+  .site-header nav[class~="xl:flex"] a { font-size: .8125rem; }
+}
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .site-header div[class~="xl:flex"] { display: flex; gap: .5rem; }
+  .site-header div[class~="xl:flex"] a[href*="connexion"] { display: none; }
+  .site-header div[class~="xl:hidden"] { display: none; }
+  .site-header #mobile-nav { display: none !important; }
+}
