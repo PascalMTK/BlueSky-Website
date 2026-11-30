@@ -69,7 +69,7 @@ COUNTRIES = [
         "name": "Zambie",
         "flag": "🇿🇲",
         "address": "Inter City Bus Station",
-        "phones": ["+260 771 306 147", "+260 974 909 125", "+260 773 144 727"],
+        "phones": ["+260 573 518 132", "+260 573 518 172", "+260 773 144 727"],
         "note": "Airtel Money & MTN Money disponibles sur place",
     },
     {
