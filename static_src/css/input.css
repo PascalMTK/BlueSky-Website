@@ -452,6 +452,162 @@ header a, footer a, aside a { letter-spacing: -.005em; }
   box-shadow: 0 18px 40px -26px rgba(12,24,54,.42);
 }
 .country-card:focus-visible { outline: 2px solid var(--color-brand-blue); outline-offset: 3px; }
+
+/* --- Team page: field agents (marketing/team.html #agents) --- */
+.agents-section {
+  position: relative; isolation: isolate; overflow: hidden; border-top: 0;
+  color: #fff;
+  background:
+    radial-gradient(48rem 26rem at 88% -6%, rgba(96,165,250,.38), transparent 65%),
+    radial-gradient(40rem 24rem at -8% 108%, rgba(29,78,216,.55), transparent 62%),
+    radial-gradient(30rem 16rem at 50% 115%, color-mix(in srgb, var(--color-brand-gold) 22%, transparent), transparent 70%),
+    linear-gradient(160deg, var(--color-brand-blue-deep) 0%, #0f2a5f 55%, #143a8a 100%);
+}
+/* fine dot grid, faded toward the edges */
+.agents-section::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 30%, transparent 85%);
+          mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 30%, transparent 85%);
+}
+/* soft light arc behind the title */
+.agents-section::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: 70rem; height: 70rem; left: 50%; top: -52rem; transform: translateX(-50%);
+  border-radius: 50%; border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 0 0 5rem rgba(255,255,255,.02), 0 0 0 10rem rgba(255,255,255,.015);
+}
+.agents-section .display-title { color: #fff; }
+/* eyebrow pill: overlapping agent avatars + label + pulsing "on the ground" dot */
+.agents-eyebrow {
+  display: inline-flex; align-items: center; gap: .65rem;
+  padding: .3rem .9rem .3rem .3rem; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--color-brand-gold-light);
+}
+.agents-eyebrow-faces { display: inline-flex; }
+.agents-eyebrow-faces img {
+  width: 26px; height: 26px; border-radius: 50%; object-fit: cover; object-position: center 30%;
+  border: 2px solid var(--color-brand-blue-deep);
+}
+.agents-eyebrow-faces img + img { margin-left: -9px; }
+.agents-eyebrow-live {
+  position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--color-brand-gold);
+}
+.agents-eyebrow-live::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--color-brand-gold);
+  animation: agents-ping 1.8s cubic-bezier(0,0,.2,1) infinite;
+}
+@keyframes agents-ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .agents-eyebrow-live::after { animation: none; } }
+.agents-section .agents-lead { color: rgba(255,255,255,.75); }
+.agents-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 2rem; margin-bottom: 2.5rem;
+}
+.agents-stats { display: flex; gap: .75rem; }
+.agents-stats > div {
+  min-width: 7.5rem; padding: 1rem 1.25rem; border-radius: 1rem;
+  border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.07);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.agents-stats dt {
+  font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: rgba(255,255,255,.65);
+}
+.agents-stats dd {
+  margin-top: .25rem; font-family: var(--font-serif); font-size: 2.25rem; font-weight: 700;
+  line-height: 1; color: #fff;
+}
+.agents-stats > div + div dd { color: var(--color-brand-gold); }
+
+.agents-filters {
+  display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem;
+}
+.agents-filters[hidden] { display: none; }
+.agents-chip {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .55rem .95rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06);
+  color: #fff; font-size: .875rem; font-weight: 600;
+  transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+}
+.agents-chip:hover { border-color: rgba(255,255,255,.55); background: rgba(255,255,255,.12); }
+.agents-chip:focus-visible { outline: 2px solid var(--color-brand-gold); outline-offset: 2px; }
+.agents-chip.is-active {
+  background: #fff; border-color: #fff; color: var(--color-brand-blue-deep);
+}
+.agents-chip-count {
+  min-width: 1.4rem; padding: .1rem .4rem; border-radius: 999px; text-align: center;
+  font-size: .7rem; background: rgba(255,255,255,.16); color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.agents-chip.is-active .agents-chip-count { background: var(--color-brand-gold); color: var(--color-brand-blue-deep); }
+.agents-flag {
+  width: 20px; height: 14px; object-fit: cover; border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.08);
+}
+
+.agents-grid {
+  display: grid; gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+.agent-card[hidden] { display: none; }
+.agent-photo {
+  position: relative; margin: 0; overflow: hidden; aspect-ratio: 4 / 5;
+  border-radius: 1.25rem; background: var(--color-surface-muted);
+  outline: 1px solid rgba(255,255,255,.12); outline-offset: -1px;
+  box-shadow: 0 24px 50px -24px rgba(0,0,0,.6);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
+}
+.agent-photo > img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
+  transition: transform .6s cubic-bezier(.2,.8,.2,1);
+}
+.agent-photo::after {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 55%; pointer-events: none;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--color-brand-blue-deep) 88%, transparent));
+}
+.agent-card:hover .agent-photo { transform: translateY(-4px); box-shadow: 0 28px 50px -28px rgba(12,24,54,.7); }
+.agent-card:hover .agent-photo > img { transform: scale(1.05); }
+.agent-badge {
+  position: absolute; top: .85rem; left: .85rem; z-index: 1;
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .35rem .7rem; border-radius: 999px;
+  background: rgba(255,255,255,.94); color: var(--color-brand-blue-deep);
+  font-size: .72rem; font-weight: 700;
+}
+.agent-info {
+  position: absolute; inset: auto 0 0 0; z-index: 1; padding: 1.25rem; color: #fff;
+}
+.agent-name { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 700; line-height: 1.15; }
+.agent-role {
+  display: flex; align-items: center; gap: .5rem; margin-top: .35rem;
+  font-size: .82rem; color: rgba(255,255,255,.85);
+}
+.agent-role::before { content: ""; width: 18px; height: 2px; background: var(--color-brand-gold); }
+/* CEO card: discreet gold hairline and a small verified mark next to the name */
+.agent-card-lead .agent-photo {
+  outline: 1.5px solid color-mix(in srgb, var(--color-brand-gold) 70%, transparent);
+  outline-offset: 3px;
+}
+.agent-card-lead .agent-badge {
+  background: color-mix(in srgb, var(--color-brand-blue-deep) 72%, transparent);
+  color: var(--color-brand-gold-light); letter-spacing: .06em; text-transform: uppercase;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.agent-lead-mark { display: inline-flex; vertical-align: -2px; margin-left: .2rem; color: var(--color-brand-gold); }
+.agent-city {
+  display: flex; align-items: center; gap: .3rem; margin-top: .25rem;
+  font-size: .78rem; color: var(--color-brand-gold-light);
+}
+@media (prefers-reduced-motion: reduce) {
+  .agent-photo, .agent-photo > img { transition: none; }
+  .agent-card:hover .agent-photo, .agent-card:hover .agent-photo > img { transform: none; }
+}
 .country-dialog {
   position: fixed; inset: 0; z-index: 100; width: min(34rem, calc(100% - 2rem));
   max-width: none; max-height: min(86dvh, 44rem); margin: auto; padding: 0;

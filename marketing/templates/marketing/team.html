@@ -54,6 +54,81 @@
   </div>
 </section>
 
+{% if agent_groups %}
+<section id="agents" class="agents-section py-20 sm:py-24">
+  <div class="mx-auto w-full max-w-360 px-6 sm:px-8 lg:px-12">
+    <div class="agents-head">
+      <div>
+        <span class="agents-eyebrow">
+          <span class="agents-eyebrow-faces" aria-hidden="true">
+            {% for group in agent_groups|slice:":3" %}
+              <img src="{% static 'img/agents/'|add:group.agents.0.photo %}" alt="" width="26" height="26">
+            {% endfor %}
+          </span>
+          {% t "Nos agents" %}
+          <span class="agents-eyebrow-live" aria-hidden="true"></span>
+        </span>
+        <h2 class="display-title mt-4 text-3xl sm:text-4xl">
+          {% t "Les visages Blue Sky, pays par pays" %}
+        </h2>
+        <p class="agents-lead mt-4 max-w-2xl leading-relaxed">
+          {% t "Nos agents sont votre premier point de contact sur le terrain. Ils parlent votre langue, connaissent votre marché et suivent votre transfert jusqu'au bout." %}
+        </p>
+      </div>
+      <dl class="agents-stats">
+        <div><dt>{% t "Agents" %}</dt><dd>{{ agents_count }}</dd></div>
+        <div><dt>{% t "Pays" %}</dt><dd>{{ agent_groups|length }}</dd></div>
+      </dl>
+    </div>
+
+    <div class="agents-filters" role="group" aria-label="{% t "Filtrer par pays" %}" data-agent-filters hidden>
+      <button type="button" class="agents-chip is-active" data-filter="all" aria-pressed="true">
+        {% t "Tous" %} <span class="agents-chip-count">{{ agents_count }}</span>
+      </button>
+      {% for group in agent_groups %}
+        <button type="button" class="agents-chip" data-filter="{{ group.slug }}" aria-pressed="false">
+          <img src="{% static 'img/flags/svg/'|add:group.slug|add:'.svg' %}" alt="" width="20" height="14" class="agents-flag">
+          {% t group.name %} <span class="agents-chip-count">{{ group.agents|length }}</span>
+        </button>
+      {% endfor %}
+    </div>
+
+    <ul class="agents-grid" data-agent-grid>
+      {% for leader in leaders %}
+        <li class="agent-card agent-card-lead">
+          <figure class="agent-photo">
+            <img src="{% static 'img/agents/'|add:leader.photo %}" alt="{{ leader.name }}, {% t leader.role %}" width="600" height="750" loading="lazy">
+            <span class="agent-badge">{% t "Direction" %}</span>
+            <figcaption class="agent-info">
+              <h3 class="agent-name">{{ leader.name }} <span class="agent-lead-mark" title="CEO">{% icon "badge-check" size=18 %}</span></h3>
+              <p class="agent-role">{% t leader.role %}</p>
+            </figcaption>
+          </figure>
+        </li>
+      {% endfor %}
+      {% for group in agent_groups %}
+        {% for agent in group.agents %}
+          <li class="agent-card" data-country="{{ group.slug }}">
+            <figure class="agent-photo">
+              <img src="{% static 'img/agents/'|add:agent.photo %}" alt="{{ agent.name }}" width="600" height="750" loading="lazy">
+              <span class="agent-badge">
+                <img src="{% static 'img/flags/svg/'|add:group.slug|add:'.svg' %}" alt="" width="20" height="14" class="agents-flag">
+                {% t group.name %}
+              </span>
+              <figcaption class="agent-info">
+                <h3 class="agent-name">{{ agent.name }}</h3>
+                <p class="agent-role">{% t "Agent Blue Sky" %}</p>
+                {% if agent.city %}<p class="agent-city">{% icon "map-pin" size=14 %} {{ agent.city }}</p>{% endif %}
+              </figcaption>
+            </figure>
+          </li>
+        {% endfor %}
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
 <section class="border-t border-border bg-surface-muted py-20 sm:py-24">
   <div class="mx-auto w-full max-w-360 px-6 sm:px-8 lg:px-12">
     <div class="mx-auto mb-14 max-w-2xl text-center">
@@ -92,4 +167,30 @@
   </div>
 </section>
 
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  (function () {
+    var bar = document.querySelector("[data-agent-filters]");
+    var grid = document.querySelector("[data-agent-grid]");
+    if (!bar || !grid) return;
+    bar.hidden = false; // filters only make sense with JS; without it every agent stays visible
+    var chips = bar.querySelectorAll("[data-filter]");
+    var cards = grid.querySelectorAll("[data-country]");
+    bar.addEventListener("click", function (event) {
+      var chip = event.target.closest("[data-filter]");
+      if (!chip) return;
+      var value = chip.getAttribute("data-filter");
+      chips.forEach(function (c) {
+        var on = c === chip;
+        c.classList.toggle("is-active", on);
+        c.setAttribute("aria-pressed", String(on));
+      });
+      cards.forEach(function (card) {
+        card.hidden = value !== "all" && card.getAttribute("data-country") !== value;
+      });
+    });
+  })();
+</script>
 {% endblock %}

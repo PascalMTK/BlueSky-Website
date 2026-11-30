@@ -484,6 +484,16 @@ TRANSLATIONS = {
             "countries of coverage, from Lubumbashi to Windhoek, via Lusaka and Lilongwe.",
         "Pays couverts": "Countries covered",
         "Ancrage local": "Local roots",
+        "Nos agents": "Our agents",
+        "Les visages Blue Sky, pays par pays": "The faces of Blue Sky, country by country",
+        "Nos agents sont votre premier point de contact sur le terrain. Ils parlent votre langue, connaissent votre marché et suivent votre transfert jusqu'au bout.":
+            "Our agents are your first point of contact on the ground. They speak your language, know your market and follow your transfer all the way through.",
+        "Agents": "Agents",
+        "Filtrer par pays": "Filter by country",
+        "Tous": "All",
+        "Agent Blue Sky": "Blue Sky agent",
+        "Direction": "Leadership",
+        "Directrice générale": "Chief Executive Officer",
         "Les valeurs qui guident notre équipe": "The values that guide our team",
         "Proximité": "Closeness",
         "Des agents présents physiquement dans chaque pays, pas seulement une application.":
@@ -1188,6 +1198,16 @@ TRANSLATIONS = {
             "nchi zetu za ufikiaji, kutoka Lubumbashi hadi Windhoek, kupitia Lusaka na Lilongwe.",
         "Pays couverts": "Nchi zinazofikiwa",
         "Ancrage local": "Mizizi ya karibu",
+        "Nos agents": "Mawakala wetu",
+        "Les visages Blue Sky, pays par pays": "Nyuso za Blue Sky, nchi kwa nchi",
+        "Nos agents sont votre premier point de contact sur le terrain. Ils parlent votre langue, connaissent votre marché et suivent votre transfert jusqu'au bout.":
+            "Mawakala wetu ndio mawasiliano yako ya kwanza mashinani. Wanazungumza lugha yako, wanaujua soko lako na wanafuatilia uhamishaji wako hadi mwisho.",
+        "Agents": "Mawakala",
+        "Filtrer par pays": "Chuja kwa nchi",
+        "Tous": "Wote",
+        "Agent Blue Sky": "Wakala wa Blue Sky",
+        "Direction": "Uongozi",
+        "Directrice générale": "Mkurugenzi Mtendaji",
         "Les valeurs qui guident notre équipe": "Maadili yanayoongoza timu yetu",
         "Proximité": "Ukaribu",
         "Des agents présents physiquement dans chaque pays, pas seulement une application.":

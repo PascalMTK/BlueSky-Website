@@ -8,6 +8,7 @@ from django.shortcuts import render
 from core.antispam import rate_limited
 from core.emails import send_contact_acknowledgement
 from core.context_processors import active_countries
+from core.data import COUNTRIES
 
 from .forms import ContactForm
 from .models import ContactMessage, PaymentLocation, TariffPlan
@@ -131,8 +132,55 @@ VALUES = [
 ]
 
 
+# Field agents shown on the team page. To add one: drop a 600x750 (4:5)
+# portrait in static_src/img/agents/ and add a row here. "country" is the
+# ISO code used in core/data.py COUNTRIES; "city" is optional.
+AGENTS = [
+    {"name": "Élie Kabengele", "country": "CD", "photo": "elie-kabengele.jpg"},
+    {"name": "Dylan Kasongo", "country": "CD", "photo": "dylan-kasongo.jpg"},
+    {"name": "Lahura Kat", "country": "KE", "photo": "lahura-kat.jpg"},
+    {"name": "Perfect Tshumba", "country": "NA", "photo": "perfect-tshumba.jpg"},
+    {"name": "Irene Karaj", "country": "NA", "photo": "irene-karaj.jpg"},
+    {"name": "George Kasongo", "country": "NA", "photo": "george-kasongo.jpg"},
+    {"name": "Pascal Mutaka", "country": "NA", "photo": "pascal-mutaka.jpg"},
+    {"name": "Chris Mika", "country": "TZ", "photo": "chris-mika.jpg", "city": "Dar es Salaam"},
+    {"name": "Ruth Kabela", "country": "ZM", "photo": "ruth-kabela.jpg"},
+    {"name": "Sarah Mbiya", "country": "ZM", "photo": "sarah-mbiya.jpg"},
+    {"name": "Nephtalie Njing", "country": "ZW", "photo": "nephtalie-njing.jpg"},
+]
+
+
+# Leadership, shown first in the agents grid with a discreet gold mark and
+# kept visible whatever country filter is selected.
+LEADERS = [
+    {"name": "Lord Kasisu", "role": "Directrice générale", "photo": "lord-kasisu.jpg"},
+]
+
+
+def agent_groups():
+    """AGENTS grouped by country, in the site's usual country order."""
+    groups = []
+    for country in COUNTRIES:
+        agents = [a for a in AGENTS if a["country"] == country["code"]]
+        if agents:
+            groups.append({
+                "code": country["code"],
+                "slug": country["code"].lower(),
+                "name": country["name"],
+                "agents": agents,
+            })
+    return groups
+
+
 def team(request):
-    context = {"countries_count": len(active_countries()), "values": VALUES}
+    groups = agent_groups()
+    context = {
+        "countries_count": len(active_countries()),
+        "values": VALUES,
+        "agent_groups": groups,
+        "leaders": LEADERS,
+        "agents_count": sum(len(g["agents"]) for g in groups),
+    }
     return render(request, "marketing/team.html", context)
 
 
