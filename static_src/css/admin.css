@@ -803,3 +803,73 @@ fieldset.module > details > summary { border: 0 !important; border-radius: 16px;
   .inline-group .tabular table { min-width: 860px; }
   .inline-group .tabular td input:not([type=checkbox]), .inline-group .tabular td select { min-width: 130px; }
 }
+
+/* ==========================================================================
+   v5 — layout fixes for lists, filters and required fields
+   ========================================================================== */
+/* Lists: Django wraps the whole list in a ".module", which drew a card around
+   the toolbar, actions, table and filters (cards inside a card, clipped table).
+   Each part keeps its own card; the wrapper is just a layout row. */
+#changelist.module { display: flex; align-items: flex-start; gap: 20px; margin: 0; padding: 0; overflow: visible; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+#changelist .changelist-form-container { flex: 1 1 auto; min-width: 0; }
+.change-list .filtered { min-height: 0; }
+#changelist .results { margin: 0; border: 1px solid var(--border-color); border-radius: 16px; background: #fff; }
+#changelist .results table { border: 0; }
+#changelist .paginator { margin: 0; padding: 12px 4px 0; border: 0; background: transparent; overflow: visible; font-size: 13px; }
+
+/* Search bar: one wide field and its button. */
+#changelist #toolbar { padding: 10px !important; }
+#changelist #toolbar form > div { display: flex; flex: 1 1 auto; align-items: center; gap: 10px; }
+#changelist #toolbar form label { display: inline-flex; padding-left: 4px; }
+#changelist #toolbar form #searchbar { flex: 1 1 auto; width: auto; max-width: 560px; min-width: 0; height: 42px; }
+#changelist #toolbar .quiet { color: var(--body-quiet-color); font-size: 12.5px; }
+
+/* Date drill-down: pills, like the filters. */
+#changelist .toplinks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; padding: 0; border: 0; color: var(--bs-navy); font-size: 12.5px; font-weight: 700; }
+#changelist .toplinks a { display: inline-flex; align-items: center; padding: 6px 12px; border: 1px solid var(--border-color); border-radius: 999px; background: #fff; color: var(--bs-blue) !important; text-decoration: none; }
+#changelist .toplinks a:hover { border-color: var(--bs-blue); }
+#changelist .toplinks a.date-back { color: var(--body-medium-color) !important; }
+
+/* Actions bar */
+#changelist .actions { margin: 0 0 12px; padding: 10px 14px; }
+#changelist .actions .action-counter { color: var(--body-quiet-color); font-size: 12.5px; }
+
+/* Filters panel: compact, aligned with the list. */
+#changelist-filter { flex: 0 0 250px; width: 250px; margin: 0; padding: 0 0 6px; background: #fff; }
+#changelist-filter #changelist-filter-extra-actions { margin: 0; padding: 8px 10px; border-bottom: 1px solid var(--hairline-color); }
+#changelist-filter #changelist-filter-extra-actions h3 { margin: 0; padding: 0; font-size: 12.5px; }
+#changelist-filter #changelist-filter-extra-actions a { display: inline-flex; align-items: center; padding: 6px 8px; border-radius: 8px; color: var(--bs-blue) !important; font-weight: 700; }
+#changelist-filter #changelist-filter-extra-actions a:hover { background: var(--selected-row); }
+#changelist-filter details summary { padding: 11px 10px 6px; }
+#changelist-filter ul { margin: 0 0 8px; }
+#changelist-filter li a { padding: 6px 10px; }
+
+/* Required mark: inline after the label (Django's mobile CSS shrank it to
+   zero height, so it floated above the label). */
+.aligned label.required::after, .aligned .required label::after { display: inline !important; max-height: none !important; margin-left: 3px; vertical-align: baseline; content: "*"; color: #e11d48; }
+
+/* Autocomplete fields hide the real <select>; keep it from widening the page. */
+select.select2-hidden-accessible { width: 1px !important; min-width: 0 !important; max-width: 1px !important; }
+
+/* Change form title row: the history button sits on the subtitle line. */
+.change-form #content > h2 { margin-bottom: 18px; }
+.change-form .object-tools { margin-top: -50px; }
+
+@media (max-width: 1024px) {
+  #changelist.module { flex-direction: column; align-items: stretch; }
+  #changelist-filter { flex: none; width: auto; }
+}
+@media (max-width: 767px) {
+  #changelist.module { display: flex !important; }
+  #changelist #toolbar form #searchbar { max-width: none; }
+  #changelist .actions label { flex: 1 1 100%; }
+  .change-form .object-tools { margin-top: 0; }
+}
+#changelist-filter #changelist-filter-extra-actions a.viewlink, #changelist-filter #changelist-filter-extra-actions a.hidelink { padding-left: 30px; background-position: 9px center; background-repeat: no-repeat; background-size: 14px; }
+/* Table cells may wrap (dates, names) so the list fits beside the filters. */
+#result_list tbody td { white-space: normal; }
+#result_list tbody td .bs-badge, #result_list tbody td.action-checkbox { white-space: nowrap; }
+#result_list thead th, #result_list tbody td, #result_list tbody th { padding-left: 10px; padding-right: 10px; }
+#result_list thead th:first-child, #result_list tbody td:first-child { padding-left: 14px; }
+#result_list thead th { letter-spacing: .03em; }
+@media (min-width: 1025px) { #changelist-filter { flex-basis: 232px; width: 232px; } }
