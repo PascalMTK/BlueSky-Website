@@ -887,3 +887,13 @@ select.select2-hidden-accessible { width: 1px !important; min-width: 0 !importan
 .bs-login-foot a { display: inline-flex; align-items: center; gap: 6px; color: var(--body-quiet-color) !important; font-weight: 600; text-decoration: none; }
 .bs-login-foot a:hover { color: var(--bs-blue) !important; }
 .login #content-main { float: none; margin-bottom: 20px; }
+
+/* ==========================================================================
+   v7 — admin home: app cards flow in columns (no empty gaps under short cards)
+   ========================================================================== */
+.bs-admin-apps { display: block; columns: 3 280px; column-gap: 16px; }
+.bs-admin-app { display: inline-block; width: 100%; margin: 0 0 16px; break-inside: avoid; transition: border-color .15s ease, box-shadow .15s ease; }
+.bs-admin-app:hover { border-color: rgba(29,78,216,.28); box-shadow: 0 18px 38px -28px rgba(11,25,48,.55); }
+.bs-admin-app header { padding: 14px 16px 12px; }
+.bs-admin-app header small { display: block; margin-top: 2px; color: var(--body-quiet-color); font-size: 12px; font-weight: 500; }
+@media (max-width: 767px) { .bs-admin-apps { columns: 1; } .bs-admin-app { margin-bottom: 12px; } }
