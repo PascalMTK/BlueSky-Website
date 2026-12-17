@@ -63,3 +63,32 @@ stay in the sidebar. Extends Django's own index so its blocks keep working.
   {% endif %}
 </div>
 {% endblock %}
+
+{% block sidebar %}
+<div id="content-related">
+  <div class="module bs-recent" id="recent-actions-module">
+    <h2>{% icon "activity" size=16 %} Mes dernières actions</h2>
+    {% load log %}
+    {% get_admin_log 8 as admin_log for_user user %}
+    {% if not admin_log %}
+      <div class="bs-recent-empty">
+        <span>{% icon "clock" size=20 %}</span>
+        <p><strong>Rien pour l’instant</strong>Vos ajouts, modifications et suppressions apparaîtront ici.</p>
+      </div>
+    {% else %}
+      <ul class="bs-recent-list">
+        {% for entry in admin_log %}
+          <li class="{% if entry.is_addition %}is-add{% elif entry.is_change %}is-change{% else %}is-delete{% endif %}">
+            <span class="bs-recent-icon" aria-hidden="true">{% if entry.is_addition %}{% icon "plus" size=14 %}{% elif entry.is_change %}{% icon "pencil" size=13 %}{% else %}{% icon "trash-2" size=13 %}{% endif %}</span>
+            <span class="bs-recent-text">
+              <span class="visually-hidden">{% if entry.is_addition %}Ajouté :{% elif entry.is_change %}Modifié :{% else %}Supprimé :{% endif %}</span>
+              {% if entry.is_deletion or not entry.get_admin_url %}<span class="bs-recent-title">{{ entry.object_repr }}</span>{% else %}<a class="bs-recent-title" href="{{ entry.get_admin_url }}">{{ entry.object_repr }}</a>{% endif %}
+              <small>{% if entry.content_type %}{{ entry.content_type.name|capfirst }}{% else %}Contenu inconnu{% endif %} · {{ entry.action_time|date:"j M, H:i" }}</small>
+            </span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
