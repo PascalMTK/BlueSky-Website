@@ -1060,3 +1060,12 @@ p.errornote::before { content: "!"; display: inline-flex; flex: 0 0 auto; width:
     #fff;
 }
 #result_list tbody tr:nth-child(odd):not(:hover):not(.selected) { background: transparent; }
+
+/* ==========================================================================
+   v21 — long pages: the top bar stays pinned and the side menu runs full height
+   Django sets #container { height: 100% }, so on long pages the content spilled
+   out of it: the sticky top bar scrolled away after one screen and the navy
+   menu stopped half-way. Letting the container grow fixes both.
+   ========================================================================== */
+#container { height: auto; min-height: 100vh; }
+#main { flex: 1 0 auto; }
