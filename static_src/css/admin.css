@@ -1022,3 +1022,16 @@ input[type=submit]:focus-visible, input[type=button]:focus-visible, input[type=c
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .button:hover, a.button:hover, .bs-admin-stat:hover, .object-tools a:hover, .bs-admin-hero-link:hover { transform: none !important; }
 }
+
+/* ==========================================================================
+   v18 — form errors: the wrong field turns red, the message sits under its label
+   ========================================================================== */
+fieldset.module .form-row.errors { border-left: 3px solid #f43f5e; background: #fffafb; }
+.form-row.errors input:not([type=checkbox]):not([type=radio]):not([type=submit]), .form-row.errors select, .form-row.errors textarea { border-color: #f43f5e !important; background-color: #fff !important; }
+.form-row.errors input:focus, .form-row.errors select:focus, .form-row.errors textarea:focus { box-shadow: 0 0 0 3px rgba(244,63,94,.15) !important; }
+.aligned .form-row.errors ul.errorlist, form .form-row ul.errorlist { display: block; margin: 0 0 8px 208px; padding: 0; border: 0; background: none; }
+form ul.errorlist li, .form-row ul.errorlist li { display: flex; align-items: center; gap: 6px; margin: 0; padding: 0; border: 0; background: none; color: #be123c; font-size: 12.5px; font-weight: 700; }
+form ul.errorlist li::before { content: "!"; display: inline-flex; flex: 0 0 auto; width: 16px; height: 16px; align-items: center; justify-content: center; border-radius: 50%; background: #e11d48; color: #fff; font-size: 11px; font-weight: 800; }
+p.errornote { display: flex; align-items: center; gap: 10px; border-color: #fecdd3 !important; color: #9f1239; }
+p.errornote::before { content: "!"; display: inline-flex; flex: 0 0 auto; width: 24px; height: 24px; align-items: center; justify-content: center; border-radius: 8px; background: #e11d48; color: #fff; font-weight: 800; }
+@media (max-width: 767px) { .aligned .form-row.errors ul.errorlist, form .form-row ul.errorlist { margin-left: 0; } }
