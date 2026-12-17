@@ -988,3 +988,10 @@ a.bs-recent-title:hover { color: var(--bs-blue) !important; }
 .bs-nav tr:not(:has(.bs-nav-add)) td { display: none; }
 .bs-nav tr:not(:has(.bs-nav-add)) th a, .bs-nav tr:not(:has(.bs-nav-add)) th span { border-radius: 10px; }
 #nav-sidebar.bs-nav tr.current-model:not(:has(.bs-nav-add)) th a { background: linear-gradient(90deg, rgba(255,164,86,.22), rgba(255,255,255,.07)) !important; }
+
+/* ==========================================================================
+   v15 — list text columns: quieter message preview and e-mail
+   ========================================================================== */
+#result_list td.field-preview, #result_list td.field-address { max-width: 300px; }
+#result_list td.field-preview { color: var(--body-medium-color); font-size: 13px; line-height: 1.45; }
+#result_list td.field-email { color: var(--body-medium-color); }
