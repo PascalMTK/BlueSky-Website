@@ -954,3 +954,16 @@ a.bs-recent-title:hover { color: var(--bs-blue) !important; }
 .related-widget-wrapper-link[href]:hover { border-color: var(--bs-blue); background: var(--selected-row); color: var(--bs-blue); }
 .related-widget-wrapper-link.delete-related[href]:hover { border-color: #e11d48; background: #fff5f6; color: #e11d48; }
 .related-widget-wrapper-link:not([href]) { opacity: .35; cursor: default; }
+
+/* ==========================================================================
+   v12 — page buttons ("Ajouter …", "Historique"): same size as the others
+   ========================================================================== */
+.change-list .object-tools { margin-top: -54px; }
+.object-tools li + li { margin-left: 8px; }
+.object-tools a:link, .object-tools a:visited { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px !important; border-radius: 11px !important; background-color: var(--bs-blue); color: #fff !important; font-size: 13.5px; font-weight: 700; line-height: 1; box-shadow: 0 10px 22px -14px rgba(29,78,216,.9); transition: background-color .15s ease, transform .15s ease; }
+.object-tools a:hover { background-color: var(--bs-blue-dark) !important; transform: translateY(-1px); }
+.object-tools a.addlink { padding-right: 38px !important; background-position: right 15px center !important; }
+.object-tools a.historylink { border: 1px solid #d5ddea; background: #fff !important; color: var(--bs-navy) !important; box-shadow: none; }
+.object-tools a.historylink:hover { border-color: var(--bs-blue); color: var(--bs-blue) !important; }
+.change-form .object-tools { margin-top: -58px; }
+@media (max-width: 767px) { .change-form .object-tools, .change-list .object-tools { margin-top: 0; } .object-tools li { float: none; } .object-tools li + li { margin: 8px 0 0; } .object-tools a:link, .object-tools a:visited { display: flex; justify-content: center; width: 100%; } }
