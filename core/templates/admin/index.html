@@ -21,17 +21,20 @@ stay in the sidebar. Extends Django's own index so its blocks keep working.
   </section>
 
   <section class="bs-admin-stats">
-    <a href="{% url 'admin:transfers_transfer_changelist' %}?status__exact=PENDING" class="bs-admin-stat">
+    <a href="{% url 'admin:transfers_transfer_changelist' %}?status__exact=PENDING" class="bs-admin-stat{% if stats.transfers_open %} needs-action{% endif %}">
       <span class="bs-admin-stat-icon tone-amber">{% icon "send" size=18 %}</span>
       <span><strong>{{ stats.transfers_open }}</strong><small>Transferts à traiter</small></span>
+      {% if stats.transfers_open %}<span class="bs-admin-stat-cta"><span>Traiter</span> {% icon "arrow-right" size=14 %}</span>{% endif %}
     </a>
-    <a href="{% url 'admin:savings_savingsaccount_changelist' %}" class="bs-admin-stat">
+    <a href="{% url 'admin:savings_savingsaccount_changelist' %}" class="bs-admin-stat{% if stats.savings_pending %} needs-action{% endif %}">
       <span class="bs-admin-stat-icon tone-gold">{% icon "piggy-bank" size=18 %}</span>
       <span><strong>{{ stats.savings_pending }}</strong><small>Demandes d’épargne</small></span>
+      {% if stats.savings_pending %}<span class="bs-admin-stat-cta"><span>Voir</span> {% icon "arrow-right" size=14 %}</span>{% endif %}
     </a>
-    <a href="{% url 'admin:marketing_contactmessage_changelist' %}?is_handled__exact=0" class="bs-admin-stat">
+    <a href="{% url 'admin:marketing_contactmessage_changelist' %}?is_handled__exact=0" class="bs-admin-stat{% if stats.messages_new %} needs-action{% endif %}">
       <span class="bs-admin-stat-icon tone-rose">{% icon "mail" size=18 %}</span>
       <span><strong>{{ stats.messages_new }}</strong><small>Messages non traités</small></span>
+      {% if stats.messages_new %}<span class="bs-admin-stat-cta"><span>Lire</span> {% icon "arrow-right" size=14 %}</span>{% endif %}
     </a>
     <a href="{% url 'admin:accounts_user_changelist' %}" class="bs-admin-stat">
       <span class="bs-admin-stat-icon tone-blue">{% icon "users" size=18 %}</span>

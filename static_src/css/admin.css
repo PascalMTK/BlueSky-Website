@@ -1035,3 +1035,14 @@ form ul.errorlist li::before { content: "!"; display: inline-flex; flex: 0 0 aut
 p.errornote { display: flex; align-items: center; gap: 10px; border-color: #fecdd3 !important; color: #9f1239; }
 p.errornote::before { content: "!"; display: inline-flex; flex: 0 0 auto; width: 24px; height: 24px; align-items: center; justify-content: center; border-radius: 8px; background: #e11d48; color: #fff; font-weight: 800; }
 @media (max-width: 767px) { .aligned .form-row.errors ul.errorlist, form .form-row ul.errorlist { margin-left: 0; } }
+
+/* ==========================================================================
+   v19 — admin home: counters that need action stand out
+   ========================================================================== */
+.bs-admin-stat { position: relative; }
+.bs-admin-stat.needs-action { border-color: rgba(255,164,86,.55); background: linear-gradient(180deg, #fffaf4, #fff 70%); }
+.bs-admin-stat.needs-action::after { content: ""; position: absolute; top: 14px; right: 14px; width: 8px; height: 8px; border-radius: 50%; background: var(--bs-orange); box-shadow: 0 0 0 4px rgba(255,164,86,.2); }
+.bs-admin-stat-cta { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; align-self: flex-end; color: var(--bs-blue); font-size: 12px; font-weight: 700; opacity: .85; transition: gap .15s ease, opacity .15s ease; }
+.bs-admin-stat:hover .bs-admin-stat-cta { gap: 7px; opacity: 1; }
+@media (min-width: 768px) { .bs-admin-stat-cta { position: absolute; right: 14px; bottom: 12px; } .bs-admin-stat-cta > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+@media (max-width: 767px) { .bs-admin-stat-cta { margin-left: 0; align-self: flex-start; } }
