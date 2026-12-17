@@ -1046,3 +1046,17 @@ p.errornote::before { content: "!"; display: inline-flex; flex: 0 0 auto; width:
 .bs-admin-stat:hover .bs-admin-stat-cta { gap: 7px; opacity: 1; }
 @media (min-width: 768px) { .bs-admin-stat-cta { position: absolute; right: 14px; bottom: 12px; } .bs-admin-stat-cta > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
 @media (max-width: 767px) { .bs-admin-stat-cta { margin-left: 0; align-self: flex-start; } }
+
+/* ==========================================================================
+   v20 — wide tables: soft shadows at the edges show there is more to scroll
+   (pure CSS: the white covers move with the content, the shadows stay put)
+   ========================================================================== */
+#changelist .results, .inline-group .tabular {
+  background:
+    linear-gradient(90deg, #fff 30%, rgba(255,255,255,0)) left center / 40px 100% no-repeat local,
+    linear-gradient(270deg, #fff 30%, rgba(255,255,255,0)) right center / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(11,25,48,.16), transparent) left center / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(11,25,48,.16), transparent) right center / 14px 100% no-repeat scroll,
+    #fff;
+}
+#result_list tbody tr:nth-child(odd):not(:hover):not(.selected) { background: transparent; }
