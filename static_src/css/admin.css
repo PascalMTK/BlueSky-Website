@@ -873,3 +873,17 @@ select.select2-hidden-accessible { width: 1px !important; min-width: 0 !importan
 #result_list thead th:first-child, #result_list tbody td:first-child { padding-left: 14px; }
 #result_list thead th { letter-spacing: .03em; }
 @media (min-width: 1025px) { #changelist-filter { flex-basis: 232px; width: 232px; } }
+
+/* ==========================================================================
+   v6 — login: welcome text, clear primary button, way back to the site
+   ========================================================================== */
+.bs-login-intro { margin: 0 0 18px; }
+#content .bs-login-intro h1 { margin: 0 0 6px; font-size: 26px; }
+.bs-login-intro p { margin: 0; color: var(--body-quiet-color); font-size: 13.5px; line-height: 1.55; }
+.login .submit-row input[type=submit] { border: 0 !important; background: var(--bs-blue) !important; color: #fff !important; box-shadow: 0 10px 22px -12px rgba(29,78,216,.9); }
+.login .submit-row input[type=submit]:hover { background: var(--bs-blue-dark) !important; }
+.login .submit-row { box-shadow: none; }
+.login #content .bs-login-foot { clear: both; margin: 0; padding-top: 16px; border-top: 1px solid var(--hairline-color); text-align: center; font-size: 13px; }
+.bs-login-foot a { display: inline-flex; align-items: center; gap: 6px; color: var(--body-quiet-color) !important; font-weight: 600; text-decoration: none; }
+.bs-login-foot a:hover { color: var(--bs-blue) !important; }
+.login #content-main { float: none; margin-bottom: 20px; }

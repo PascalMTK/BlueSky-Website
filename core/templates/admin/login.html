@@ -1,0 +1,12 @@
+{% extends "admin/login.html" %}
+{% load icons %}
+{% comment %}Blue Sky admin login: a short welcome above Django's own form, and a way back to the site.{% endcomment %}
+
+{% block content %}
+<div class="bs-login-intro">
+  <h1>Bienvenue</h1>
+  <p>Espace réservé aux administrateurs Blue Sky. Connectez-vous avec votre adresse e-mail.</p>
+</div>
+{{ block.super }}
+<p class="bs-login-foot"><a href="{% url 'marketing:home' %}">{% icon "arrow-left" size=14 %} Retour au site</a></p>
+{% endblock %}
