@@ -1069,3 +1069,15 @@ p.errornote::before { content: "!"; display: inline-flex; flex: 0 0 auto; width:
    ========================================================================== */
 #container { height: auto; min-height: 100vh; }
 #main { flex: 1 0 auto; }
+
+/* ==========================================================================
+   v22 — pagination: readable page numbers, current page in navy, "Tout afficher" as a link
+   ========================================================================== */
+#changelist .paginator { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--body-quiet-color); }
+#changelist .paginator a:link, #changelist .paginator a:visited { display: inline-flex; min-width: 36px; height: 36px; align-items: center; justify-content: center; padding: 0 10px; border: 1px solid #d5ddea; border-radius: 10px; background: #fff; color: var(--bs-navy) !important; font-weight: 700; text-decoration: none; }
+#changelist .paginator a:hover { border-color: var(--bs-blue); color: var(--bs-blue) !important; }
+#changelist .paginator .this-page { display: inline-flex; min-width: 36px; height: 36px; align-items: center; justify-content: center; padding: 0 10px; border-radius: 10px; background: var(--bs-navy); color: #fff; font-weight: 800; }
+#changelist .paginator a.end { margin-right: 10px; }
+#changelist .paginator a.showall:link, #changelist .paginator a.showall:visited { margin-left: auto; border: 0; background: none; color: var(--bs-blue) !important; font-size: 13px; }
+#changelist .paginator a.showall:hover { text-decoration: underline; }
+#changelist .paginator input[type=submit] { height: 38px; margin-left: auto; }
