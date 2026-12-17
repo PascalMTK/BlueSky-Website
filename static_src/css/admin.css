@@ -967,3 +967,16 @@ a.bs-recent-title:hover { color: var(--bs-blue) !important; }
 .object-tools a.historylink:hover { border-color: var(--bs-blue); color: var(--bs-blue) !important; }
 .change-form .object-tools { margin-top: -58px; }
 @media (max-width: 767px) { .change-form .object-tools, .change-list .object-tools { margin-top: 0; } .object-tools li { float: none; } .object-tools li + li { margin: 8px 0 0; } .object-tools a:link, .object-tools a:visited { display: flex; justify-content: center; width: 100%; } }
+
+/* ==========================================================================
+   v13 — empty lists: a short message and the next step
+   ========================================================================== */
+.bs-empty { display: flex; flex-direction: column; align-items: center; margin: 0 0 12px; padding: 44px 24px; border: 1px dashed #c9d4e5; border-radius: 16px; background: #fff; text-align: center; }
+.bs-empty-icon { display: inline-flex; width: 52px; height: 52px; align-items: center; justify-content: center; margin-bottom: 14px; border-radius: 16px; background: var(--selected-row); color: var(--bs-blue); }
+#content .bs-empty h2 { margin: 0 0 6px; padding: 0 !important; border: 0 !important; background: none !important; color: var(--bs-navy) !important; font-size: 17px !important; font-weight: 800 !important; }
+.bs-empty p { max-width: 420px; margin: 0 0 18px; color: var(--body-quiet-color); font-size: 13.5px; line-height: 1.55; }
+.bs-empty-btn { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 16px; border-radius: 11px; background: var(--bs-blue); color: #fff !important; font-size: 13.5px; font-weight: 700; text-decoration: none; }
+.bs-empty-btn:hover { background: var(--bs-blue-dark); }
+.bs-empty-btn-light { border: 1px solid #d5ddea; background: #fff; color: var(--bs-navy) !important; }
+.bs-empty-btn-light:hover { border-color: var(--bs-blue); background: #fff; color: var(--bs-blue) !important; }
+#changelist:has(.bs-empty) .actions { display: none; }
