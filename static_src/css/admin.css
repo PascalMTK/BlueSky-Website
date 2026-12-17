@@ -995,3 +995,15 @@ a.bs-recent-title:hover { color: var(--bs-blue) !important; }
 #result_list td.field-preview, #result_list td.field-address { max-width: 300px; }
 #result_list td.field-preview { color: var(--body-medium-color); font-size: 13px; line-height: 1.45; }
 #result_list td.field-email { color: var(--body-medium-color); }
+
+/* ==========================================================================
+   v16 — delete confirmation: warning icon, one card, list of what goes
+   ========================================================================== */
+.delete-confirmation #content > h1 + p, .delete-confirmation #content-main > p:first-child { position: relative; padding: 16px 18px 16px 56px; }
+.delete-confirmation #content > h1 + p::before, .delete-confirmation #content-main > p:first-child::before { content: ""; position: absolute; left: 16px; top: 15px; width: 26px; height: 26px; border-radius: 8px; background: #e11d48 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 8v5M12 17h.01'/%3E%3C/svg%3E") center / 18px no-repeat; }
+.delete-confirmation #content h2 { margin-top: 22px; color: var(--body-quiet-color) !important; font-size: 12px !important; font-weight: 800 !important; letter-spacing: .08em !important; text-transform: uppercase !important; }
+.delete-confirmation #content ul { list-style: none; padding: 6px !important; }
+.delete-confirmation #content ul li { padding: 9px 12px; border-radius: 9px; font-size: 13.5px; list-style: none; }
+.delete-confirmation #content ul li + li { border-top: 1px solid var(--hairline-color); }
+.delete-confirmation #content ul ul { margin: 6px 0 0; border: 0; background: var(--selected-row); }
+.delete-confirmation form > div { padding-top: 18px; border-top: 1px solid var(--border-color); }
